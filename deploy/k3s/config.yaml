@@ -1,0 +1,15 @@
+cluster-init: true
+disable:
+- traefik
+- servicelb
+disable-kube-proxy: true
+disable-network-policy: true
+flannel-backend: none
+node-ip: 192.168.1.187
+node-label:
+- openstack/control-plane=enabled
+- openstack/network-node=enabled
+secrets-encryption: true
+service-cidr: 10.43.0.0/16
+cluster-cidr: 10.42.0.0/16
+#write-kubeconfig-mode: 600

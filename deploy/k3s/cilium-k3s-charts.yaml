@@ -1,0 +1,27 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: cilium
+  namespace: kube-system
+spec:
+  forceConflicts: true
+  failurePolicy: retry
+  chart: https://%{KUBERNETES_API}%/static/charts/cilium-1.20.5.tgz
+  targetNamespace: kube-system
+  bootstrap: true
+  valuesContent: |-
+    ipam:
+      operator:
+        clusterPoolIPv4PodCIDRList:
+          - "10.42.0.0/16"
+    operator:
+      replicas: 1
+    kubeProxyReplacement: true
+    # k8sServiceHost: "<IP_DU_NOEUD_MAITRE>"
+    k8sServicePort: 6443
+    image:
+      pullPolicy: IfNotPresent
+    operator:
+      image:
+        pullPolicy: IfNotPresent
+
